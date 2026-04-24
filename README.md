@@ -4,13 +4,10 @@
 
 ```
 Fugaku_experiments/
-├── Allgather/
+├── allgather/
 │   ├── all_gather_radix_batch.cpp
 │   └── main.cpp
-├── Allreduce/
-│   ├── all_reduce_radix_batch.cpp
-│   └── main.cpp
-├── Reduce-scatter/
+├── reduce-scatter/
 │   ├── reduce_scatter_radix_batch.cpp
 │   └── main.cpp
 └── README.md
@@ -30,7 +27,6 @@ All programs can be compiled using `mpic++`:
 
 ```bash
 mpic++ -O3 -std=c++17 -o allgather main.cpp all_gather_radix_batch.cpp
-mpic++ -O3 -std=c++17 -o allreduce main.cpp all_reduce_radix_batch.cpp
 mpic++ -O3 -std=c++17 -o reduce_scatter main.cpp reduce_scatter_radix_batch.cpp
 ```
 
@@ -84,7 +80,7 @@ The CSV contains one row per experiment configuration:
 
 ## 🧩 Implementation Notes
 
-- Each collective (AllGather, AllReduce, ReduceScatter) defines:
+- Each collective (AllGather, ReduceScatter) defines:
   - A *parameterized radix/batch variant* (`*_radix_batch.cpp`)
   - A *standard MPI baseline* for comparison.
 - The test harness in `main.cpp` automatically sweeps message sizes and radix values.
@@ -95,8 +91,8 @@ The CSV contains one row per experiment configuration:
 ## 📜 Example Run
 
 ```bash
-# Example: Run AllReduce experiment on 8 processes
-mpirun -np 8 ./allreduce 6 --overwrite b=16 base=2 num_nodes=8 radix_increment=2
+# Example: Run reduce-scatter experiment on 8 processes
+mpirun -np 8 ./reduce-scatter 6 --overwrite b=16 base=2 num_nodes=8 radix_increment=2
 ```
 
 Output:
